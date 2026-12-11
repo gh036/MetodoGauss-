@@ -32,7 +32,7 @@ public class EliminacionGauss {
     // Resolver completo
     public static double[] resolver(MatrizUtil m) {
         triangularSuperior(m);
-        System.out.println("\n🔷 Matriz triangular superior:");
+        System.out.println("\n Matriz triangular superior:");
         m.imprimir();
         return sustitucionAtras(m);
     }
