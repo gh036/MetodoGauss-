@@ -1,0 +1,62 @@
+import java.util.Scanner;
+
+public class MatrizUtil {
+    private double[][] matriz;
+    private int filas, columnas;
+
+    // Crear matriz vacía
+    public MatrizUtil(int filas, int columnas) {
+        this.filas = filas;
+        this.columnas = columnas;
+        matriz = new double[filas][columnas];
+    }
+
+    // Leer datos desde consola
+    public void leerDatos() {
+        Scanner sc = new Scanner(System.in);
+        System.out.printf("Ingrese los elementos de la matriz (%d filas × %d columnas):%n", filas, columnas);
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columnas; j++) {
+                System.out.printf("Elemento [%d][%d]: ", i + 1, j + 1);
+                matriz[i][j] = sc.nextDouble();
+            }
+        }
+    }
+
+    // Cargar matriz con valores dados
+    public void cargarValores(double[][] valores) {
+        for (int i = 0; i < filas; i++) {
+            System.arraycopy(valores[i], 0, matriz[i], 0, columnas);
+        }
+    }
+
+    // Imprimir matriz formateada
+    public void imprimir() {
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columnas; j++) {
+                System.out.printf("%10.4f", matriz[i][j]);
+            }
+            System.out.println();
+        }
+    }
+
+    // Obtener valor
+    public double get(int fila, int col) {
+        return matriz[fila][col];
+    }
+
+    // Asignar valor
+    public void set(int fila, int col, double valor) {
+        matriz[fila][col] = valor;
+    }
+
+    // Obtener número de filas
+    public int getFilas() {
+        return filas;
+    }
+
+    // Obtener número de columnas
+    public int getColumnas() {
+        return columnas;
+    }
+}
