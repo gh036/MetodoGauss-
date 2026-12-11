@@ -1,0 +1,33 @@
+public class Principal {
+    public static void main(String[] args) {
+        System.out.println("===== MÉTODO DE ELIMINACIÓN DE GAUSS =====");
+
+        // Ejemplo de prueba: Sistema 3×3
+        // 8x + 2y - 2z = -2
+        // 10x + 2y + 4z = 4
+        // 12x + 2y + 2z = 6
+
+        MatrizUtil sistema = new MatrizUtil(3, 4);
+
+        // Cargar valores manualmente
+        double[][] datos = {
+            {8,  2, -2, -2},
+            {10, 2,  4,  4},
+            {12, 2,  2,  6}
+        };
+        sistema.cargarValores(datos);
+
+        System.out.println("\n🔷 Matriz aumentada inicial:");
+        sistema.imprimir();
+
+        // Resolver
+        double[] solucion = EliminacionGauss.resolver(sistema);
+
+        // Mostrar resultado
+        System.out.println("\n✅ Solución del sistema:");
+        char[] var = {'x', 'y', 'z'};
+        for (int i = 0; i < solucion.length; i++) {
+            System.out.printf("%c = %.6f%n", var[i], solucion[i]);
+        }
+    }
+}
