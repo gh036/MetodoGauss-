@@ -17,7 +17,7 @@ public class Principal {
         };
         sistema.cargarValores(datos);
 
-        System.out.println("\n🔷 Matriz aumentada inicial:");
+        System.out.println("\n Matriz aumentada inicial:");
         sistema.imprimir();
 
         // Resolver
