@@ -1,0 +1,39 @@
+public class EliminacionGauss {
+
+    // Convertir a forma triangular superior
+    public static void triangularSuperior(MatrizUtil m) {
+        int n = m.getFilas();
+
+        for (int k = 0; k < n - 1; k++) {
+            for (int i = k + 1; i < n; i++) {
+                double factor = m.get(i, k) / m.get(k, k);
+                for (int j = k; j < m.getColumnas(); j++) {
+                    m.set(i, j, m.get(i, j) - factor * m.get(k, j));
+                }
+            }
+        }
+    }
+
+    // Sustitución hacia atrás para hallar solución
+    public static double[] sustitucionAtras(MatrizUtil m) {
+        int n = m.getFilas();
+        double[] x = new double[n];
+
+        for (int i = n - 1; i >= 0; i--) {
+            double suma = m.get(i, n);
+            for (int j = i + 1; j < n; j++) {
+                suma -= m.get(i, j) * x[j];
+            }
+            x[i] = suma / m.get(i, i);
+        }
+        return x;
+    }
+
+    // Resolver completo
+    public static double[] resolver(MatrizUtil m) {
+        triangularSuperior(m);
+        System.out.println("\n🔷 Matriz triangular superior:");
+        m.imprimir();
+        return sustitucionAtras(m);
+    }
+}
