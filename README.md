@@ -14,6 +14,15 @@ Pasos para compilar y ejecutar
 
 
 Compilación
-Abre la terminal en la carpeta del proyecto y ejecuta:
-```bash
-javac *.java
+En la carpeta del proyecto y ejecuta
+java
+
+Método de Gauss Simple y Gauss-Jordan en Java
+
+Descripción
+Implementación modular que resuelve dos ejercicios:
+- Ejercicio 1 Eliminación de Gauss Simple
+- Ejercicio 2 Método de Gauss-Jordan
+
+Se demuestra la reutilización del módulo de Eliminación Gaussiana como base para Gauss-Jordan.
+
