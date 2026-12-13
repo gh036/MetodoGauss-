@@ -1,0 +1,55 @@
+/**
+ * Clase que implementa el método de Gauss-Jordan
+ * Reutiliza la Eliminación Gaussiana y añade normalización + barrido superior
+ */
+public class GaussJordan {
+    private Matriz matriz;
+    private Gauss gauss;
+
+    public GaussJordan(Matriz matriz) {
+        this.matriz = matriz;
+        this.gauss = new Gauss();
+    }
+
+    public double[] resolver() {
+        int n = matriz.getTamano();
+
+        System.out.println("=== PASO 1: Eliminación Gaussiana ===");
+        gauss.eliminacionGaussiana(matriz);
+        matriz.imprimir();
+
+        System.out.println("=== PASO 2: Normalización y Barrido Superior ===");
+        
+        for (int pivote = n - 1; pivote >= 0; pivote--) {
+            
+            // Normalizar fila del pivote
+            double valorPivote = matriz.getValor(pivote, pivote);
+            for (int col = pivote; col <= n; col++) {
+                matriz.setValor(pivote, col,
+                    matriz.getValor(pivote, col) / valorPivote);
+            }
+            System.out.printf("→ Fila %d normalizada:%n", pivote + 1);
+            matriz.imprimir();
+
+            // Eliminar hacia arriba
+            for (int fila = 0; fila < pivote; fila++) {
+                double factor = matriz.getValor(fila, pivote);
+                for (int col = pivote; col <= n; col++) {
+                    matriz.setValor(fila, col,
+                        matriz.getValor(fila, col) 
+                        - factor * matriz.getValor(pivote, col));
+                }
+            }
+        }
+
+        System.out.println("=== MATRIZ FINAL (Identidad | Solución) ===");
+        matriz.imprimir();
+
+        // Lectura directa de la solución
+        double[] solucion = new double[n];
+        for (int i = 0; i < n; i++) {
+            solucion[i] = matriz.getValor(i, n);
+        }
+        return solucion;
+    }
+}
